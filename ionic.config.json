@@ -1,0 +1,7 @@
+{
+  "name": "conversorUnidades",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
