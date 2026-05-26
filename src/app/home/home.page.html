@@ -1,20 +1,221 @@
-<ion-header [translucent]="true">
+<!--<ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
       Blank
     </ion-title>
   </ion-toolbar>
+</ion-header>-->
+
+<!--<ion-content [fullscreen]="true">
+  <div class="ion-text-center">
+    <h1 style="font-size: 50px;">Conversor de Unidades</h1>
+      <ion-content style="align-content: center;" [fullscreen]="true">
+
+        <ion-select [(ngModel)]="uni">
+          <ion-select-option value="masa">Masa</ion-select-option>
+          <ion-select-option >Longitud</ion-select-option>
+          <ion-select-option >Temperatura</ion-select-option>
+          <ion-select-option >Volumen</ion-select-option>
+        </ion-select>
+
+        <ion-input style="font-size: 24px; text-align: center;" type="number" placeholder="Valor" [(ngModel)]="valor"></ion-input>
+        <div>
+          <ion-label position="fixed">Unidad Origen</ion-label>
+          <ion-select [(ngModel)]="de">
+            <ion-select-option *ngFor="let unidad of unidadesActuales" [value]="unidad">{{unidad}}</ion-select-option>
+          </ion-select>
+          <ion-label position="fixed">Unidad Destino</ion-label>
+          <ion-select [(ngModel)]="a">
+            <ion-select-option *ngFor="let unidad of unidadesActuales" [value]="unidad">{{unidad}}</ion-select-option>
+          </ion-select>
+          <ion-button class="ion-justify-content-center" expand="block" (click)="convertir()">Convertir</ion-button>
+          <h1>{{valorConvertida}}</h1>
+        </div>
+      </ion-content>
+  </div>
+</ion-content>-->
+
+<!--<ion-content style="align-content: center;" [fullscreen]="true">
+  <h1 style="font-size: 24px; text-align: center;">Calculadora de Unidades</h1>
+  <ion-input style="font-size: 24px; text-align: center;" type="number" placeholder="Valor" [(ngModel)]="valor"></ion-input>
+  <div>
+    <ion-label position="fixed" >Tipo de conversión</ion-label>
+    <ion-select [(ngModel)]="conversion">
+      <ion-select-option value="masa">Masa</ion-select-option>
+      <ion-select-option value="longitud">Longitud</ion-select-option>
+      <ion-select-option value="volumen">Volumen</ion-select-option>
+      <ion-select-option value="temperatura">Temperatura</ion-select-option>
+    </ion-select>
+    <ion-label position="fixed">Unidad Origen</ion-label>
+    <ion-select [(ngModel)]="de">
+      <ion-select-option *ngFor="let unidad of unidadesActuales" [value]="unidad">{{unidad}}</ion-select-option>
+    </ion-select>
+    <ion-label position="fixed">Unidad Destino</ion-label>
+    <ion-select [(ngModel)]="a">
+      <ion-select-option *ngFor="let unidad of unidadesActuales" [value]="unidad">{{unidad}}</ion-select-option>
+    </ion-select>
+    <ion-button class="ion-justify-content-center" expand="block" (click)="convertir()">Convertir</ion-button>
+    <h1 style="text-align: center;">{{resultado}}</h1>
+  </div>
+</ion-content>-->
+
+
+
+
+<!--<ion-input style="font-size: 24px; text-align: center;" type="number" placeholder="Valor"></ion-input>
+      <ion-label position="fixed">Unidad Origen</ion-label>
+      <ion-select [(ngModel)]="de">
+        <ion-select-option *ngFor="let unidad of Longitud" value="{{unidad}}">{{unidad}}</ion-select-option>
+      </ion-select>
+
+      <ion-label position="fixed">Unidad Destino</ion-label>
+      <ion-select [(ngModel)]="a">
+        <ion-select-option *ngFor="let unidad of Longitud" value="{{unidad}}">{{unidad}}</ion-select-option>
+      </ion-select>
+
+      <ion-button (click)="convertir()">Convertir</ion-button>
+      <h1>{{valorConvertida}}</h1>
+
+      <ion-button (click)="convertir()">Convertir</ion-button>
+      <h1 [(ngModel)]="valorConvertida"></h1>-->
+
+
+      <!--<ion-input [(ngModel)]="valor">Valor Origen:</ion-input>
+      <ion-select [(ngModel)]="var1">
+        <ion-select-option>Milimetros</ion-select-option>
+        <ion-select-option>Centimetros</ion-select-option>
+        <ion-select-option>Metros</ion-select-option>
+        <ion-select-option>Hectometros</ion-select-option>
+        <ion-select-option>Kilometros</ion-select-option>
+      </ion-select>
+      <ion-select [(ngModel)]="var2">
+        <ion-select-option>Milimetros</ion-select-option>
+        <ion-select-option>Centimetros</ion-select-option>
+        <ion-select-option>Metros</ion-select-option>
+        <ion-select-option>Hectometros</ion-select-option>
+        <ion-select-option>Kilometros</ion-select-option>
+      </ion-select>
+      <ion-button (click)="convertir()">boton</ion-button>
+      <h1 [(ngModel)]="resp">R</h1>-->
+
+      <ion-header>
+  <ion-toolbar>
+    <ion-title>Seguimiento de Hábitos</ion-title>
+  </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <!--<form (ngSubmit)="validar()">
+    <ion-item>
+      <ion-label position="floating">Nombre</ion-label>
+      <ion-input type="text" [(ngModel)]="nombre" required></ion-input>
+    </ion-item>
+    <div *ngIf="nombreError" style="color: red;">{{ nombreError }}</div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+    <ion-item>
+      <ion-label position="floating">Correo</ion-label>
+      <ion-input type="email" [(ngModel)]="correo" required></ion-input>
+    </ion-item>
+    <div *ngIf="correoError" style="color: red;">{{ correoError }}</div>
+
+    <ion-item>
+      <ion-label position="floating">País</ion-label>
+      <ion-input type="text" [(ngModel)]="pais" required></ion-input>
+    </ion-item>
+    <div *ngIf="paisError" style="color: red;">{{ paisError }}</div>
+
+    <ion-item>
+      <ion-label position="floating">Estado</ion-label>
+      <ion-input type="text" [(ngModel)]="estado" required></ion-input>
+    </ion-item>
+    <div *ngIf="estadoError" style="color: red;">{{ estadoError }}</div>
+
+    <ion-item>
+      <ion-label position="floating">Dirección</ion-label>
+      <ion-input type="text" [(ngModel)]="direccion" required></ion-input>
+    </ion-item>
+    <div *ngIf="direccionError" style="color: red;">{{ direccionError }}</div>
+
+    <ion-item>
+      <ion-label position="floating">Teléfono</ion-label>
+      <ion-input type="tel" [(ngModel)]="telefono" required></ion-input>
+    </ion-item>
+    <div *ngIf="telefonoError" style="color: red;">{{ telefonoError }}</div>
+
+    <ion-item>
+      <ion-label position="floating">Género</ion-label>
+      <ion-select [(ngModel)]="genero">
+        <ion-select-option value="masculino">Masculino</ion-select-option>
+        <ion-select-option value="femenino">Femenino</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Fecha de Nacimiento</ion-label>
+      <ion-datetime display-format="DD/MM/YYYY" [(ngModel)]="fechaNacimiento"></ion-datetime>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Estado Civil</ion-label>
+      <ion-select [(ngModel)]="estadoCivil">
+        <ion-select-option value="soltero">Soltero</ion-select-option>
+        <ion-select-option value="casado">Casado</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-button expand="full" type="submit">Registrar</ion-button>
+  </form>-->
+
+  <ion-list>
+    <ion-item>
+      <ion-label>PORCENTAJE COMPLETADO:&nbsp;{{ porcentaje }} %</ion-label>
+      <ion-select placeholder="Frecuencia" [(ngModel)]="frecuenciaPorcentaje" (ionChange)="calcularPorcentaje()">
+        <ion-select-option value="Diario"> Diario</ion-select-option>
+        <ion-select-option value="Semanal"> Semanal</ion-select-option>
+        <ion-select-option value="Mensual"> Mensual</ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-progress-bar [value]="porcentaje / 100" color="success"></ion-progress-bar>
+
+    <ion-item-sliding *ngFor="let habito of habitos" #slide>
+      <ion-item>
+        <ion-label [class.estado]="habito.estado">{{ habito.nombre }}</ion-label>
+        <ion-label>{{ habito.frecuencia }}</ion-label>
+        <ion-label>{{ habito.horario }}</ion-label>
+        <ion-label [class.mostrar]="habito.estado">{{ habito.mostrarEstado }}</ion-label>
+        <ion-button [fill]="habito.estado ? 'solid' : 'outline'" [color]="habito.estado ? 'success' : 'medium'" (click)="marcarHabito(habito)">
+          <ion-icon name="checkmark-outline" size="large"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-item-options>
+        <ion-item-option style="height: 49px;"color="primary" (click)="modificarHabito(habito, slide)">Modificar</ion-item-option>
+        <ion-item-option style="height: 49px;" color="danger" (click)="borrarHabito(habito)">Eliminar</ion-item-option>
+      </ion-item-options>
+
+      <ion-item *ngIf="habito.editando">
+        <ion-input [(ngModel)]="actNombre" placeholder="Nuevo nombre" style="min-width: 110px;"></ion-input>
+        <ion-select [(ngModel)]="actFrecuencia" placeholder="Frecuencia" style="margin-right: 20%; margin-left: 10px;">
+          <ion-select-option value="Diario"> Diario</ion-select-option>
+          <ion-select-option value="Semanal"> Semanal</ion-select-option>
+          <ion-select-option value="Mensual"> Mensual</ion-select-option>
+        </ion-select>
+        <ion-input type="time" [(ngModel)]="actHorario" placeholder="Nuevo horario"></ion-input>
+        <ion-button color="success" (click)="guardarCambios(habito)">Aceptar</ion-button>
+        <ion-button color="medium" (click)="cancelarCambios(habito)">Cancelar</ion-button>
+      </ion-item>
+    </ion-item-sliding>
+
+    <ion-item>
+      <ion-input placeholder="Nuevo habito" [(ngModel)]="nuevoHabito" style="min-width: 100px;"></ion-input>
+      <ion-select placeholder="Frecuencia" [(ngModel)]="nuevaFrecuencia" style="margin-right: 20%; margin-left: 10px;">
+        <ion-select-option value="Diario"> Diario</ion-select-option>
+        <ion-select-option value="Semanal"> Semanal</ion-select-option>
+        <ion-select-option value="Mensual"> Mensual</ion-select-option>
+      </ion-select>
+      <ion-label>Horario:&nbsp; </ion-label>
+      <ion-input type="time" [(ngModel)]="nuevoHorario" ></ion-input>
+      <ion-button size="medium" (click)="agregarHabito()">Agregar</ion-button>
+    </ion-item>
+  </ion-list>
 </ion-content>
